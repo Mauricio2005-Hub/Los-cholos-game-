@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - LOS CHOLOS</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #000;
+            color: #fff;
+            font-family: Arial;
+        }
+        .test-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: #222;
+            border-left: 3px solid #0f0;
+        }
+        .error {
+            border-left-color: #f00;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 TEST DE CARGA - LOS CHOLOS</h1>
+    <div id="test-results"></div>
+    
+    <script>
+        const results = [];
+        
+        function test(name, condition) {
+            const result = {
+                name: name,
+                passed: condition,
+                message: condition ? '✅ OK' : '❌ FALLO'
+            };
+            results.push(result);
+            updateDisplay();
+        }
+        
+        function updateDisplay() {
+            const div = document.getElementById('test-results');
+            div.innerHTML = results.map(r => 
+                `<div class="test-item ${r.passed ? '' : 'error'}">
+                    <strong>${r.name}:</strong> ${r.message}
+                </div>`
+            ).join('');
+        }
+        
+        // Tests
+        test('Window cargado', typeof window !== 'undefined');
+        test('Document cargado', typeof document !== 'undefined');
+        
+        // Test Phaser
+        const phaserScript = document.createElement('script');
+        phaserScript.src = 'https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js';
+        phaserScript.onload = () => {
+            test('Phaser cargado', typeof Phaser !== 'undefined');
+            
+            // Test archivos locales
+            const scripts = [
+                'js/config.js',
+                'js/utils/DeviceDetector.js',
+                'js/scenes/StartScene.js'
+            ];
+            
+            let loaded = 0;
+            scripts.forEach((src, index) => {
+                const script = document.createElement('script');
+                script.src = src;
+                script.onload = () => {
+                    loaded++;
+                    if (loaded === scripts.length) {
+                        test('DeviceDetector definido', typeof DeviceDetector !== 'undefined');
+                        test('StartScene definida', typeof StartScene !== 'undefined');
+                        test('GameConfig definido', typeof GameConfig !== 'undefined');
+                    }
+                };
+                script.onerror = () => {
+                    test(`Archivo ${src} cargado`, false);
+                };
+                document.head.appendChild(script);
+            });
+        };
+        phaserScript.onerror = () => {
+            test('Phaser cargado', false);
+        };
+        document.head.appendChild(phaserScript);
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,15 @@
+{
+  "name": "los-cholos-game",
+  "version": "1.0.0",
+  "description": "Juego LOS CHOLOS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["game", "phaser"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {}
+}
+

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Conexión - LOS CHOLOS</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+        }
+        .success {
+            color: #0f0;
+            font-size: 24px;
+            margin: 20px 0;
+        }
+        .info {
+            color: #fff;
+            margin: 10px 0;
+        }
+        .error {
+            color: #f00;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 TEST DE CONEXIÓN</h1>
+    <div id="status" class="info">Verificando conexión...</div>
+    <div id="info"></div>
+    
+    <script>
+        const statusDiv = document.getElementById('status');
+        const infoDiv = document.getElementById('info');
+        
+        // Información del dispositivo
+        const deviceInfo = {
+            userAgent: navigator.userAgent,
+            screenWidth: window.screen.width,
+            screenHeight: window.screen.height,
+            windowWidth: window.innerWidth,
+            windowHeight: window.innerHeight,
+            touchSupport: 'ontouchstart' in window,
+            platform: navigator.platform,
+            language: navigator.language
+        };
+        
+        statusDiv.innerHTML = '<div class="success">✅ CONEXIÓN EXITOSA</div>';
+        statusDiv.innerHTML += '<div class="info">El servidor está respondiendo correctamente</div>';
+        
+        infoDiv.innerHTML = `
+            <h2>📱 Información del Dispositivo:</h2>
+            <p><strong>User Agent:</strong> ${deviceInfo.userAgent}</p>
+            <p><strong>Pantalla:</strong> ${deviceInfo.screenWidth} x ${deviceInfo.screenHeight}</p>
+            <p><strong>Ventana:</strong> ${deviceInfo.windowWidth} x ${deviceInfo.windowHeight}</p>
+            <p><strong>Soporte Táctil:</strong> ${deviceInfo.touchSupport ? 'Sí ✅' : 'No ❌'}</p>
+            <p><strong>Plataforma:</strong> ${deviceInfo.platform}</p>
+            <p><strong>Idioma:</strong> ${deviceInfo.language}</p>
+            <hr>
+            <h2>🎮 Próximo Paso:</h2>
+            <p><a href="index.html" style="color: #0ff; font-size: 20px; text-decoration: none;">👉 IR AL JUEGO 👈</a></p>
+        `;
+    </script>
+</body>
+</html>
+
