@@ -7,6 +7,7 @@ class GameManager {
             experience: 0,
             money: EconomyConfig.initialMoney,
             diamonds: EconomyConfig.initialDiamonds,
+            cristalcoin: EconomyConfig.initialCristalcoin,
             inventory: {
                 clothes: [],
                 weapons: [],
@@ -56,6 +57,12 @@ class GameManager {
     // Actualizar diamantes
     addDiamonds(amount) {
         this.playerData.diamonds += amount;
+        this.savePlayerData();
+    }
+    
+    // Actualizar cristalcoin
+    addCristalcoin(amount) {
+        this.playerData.cristalcoin += amount;
         this.savePlayerData();
     }
     

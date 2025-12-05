@@ -120,9 +120,25 @@ class LobbyScene extends Phaser.Scene {
             color: '#ffffff'
         }).setOrigin(0).setScrollFactor(0);
         
+        // Cristalcoin
+        const cristalcoinBg = this.add.rectangle(340, 20, 150, 40, 0x4a148c, 0.8)
+            .setOrigin(0)
+            .setScrollFactor(0);
+        
+        const cristalcoinIcon = this.add.text(350, 40, '💠', {
+            fontSize: '24px'
+        }).setOrigin(0).setScrollFactor(0);
+        
+        const cristalcoinText = this.add.text(380, 40, (playerData.cristalcoin || 0).toString(), {
+            fontSize: '20px',
+            fontFamily: 'Arial',
+            color: '#ffffff'
+        }).setOrigin(0).setScrollFactor(0);
+        
         // Guardar referencias para actualizar
         this.moneyText = moneyText;
         this.diamondsText = diamondsText;
+        this.cristalcoinText = cristalcoinText;
     }
     
     createButton(x, y, width, height, text, color, callback) {
@@ -221,6 +237,9 @@ class LobbyScene extends Phaser.Scene {
         }
         if (this.diamondsText) {
             this.diamondsText.setText(playerData.diamonds.toString());
+        }
+        if (this.cristalcoinText) {
+            this.cristalcoinText.setText((playerData.cristalcoin || 0).toString());
         }
     }
 }

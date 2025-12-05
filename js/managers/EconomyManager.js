@@ -1,4 +1,4 @@
-// Gestor de economía (dinero y diamantes)
+// Gestor de economía (dinero, diamantes y cristalcoin)
 class EconomyManager {
     constructor() {
         this.gameManager = gameManager;
@@ -14,6 +14,11 @@ class EconomyManager {
         return this.gameManager.playerData.diamonds;
     }
     
+    // Obtener cristalcoin actual
+    getCristalcoin() {
+        return this.gameManager.playerData.cristalcoin;
+    }
+    
     // Agregar dinero
     addMoney(amount) {
         this.gameManager.addMoney(amount);
@@ -22,6 +27,11 @@ class EconomyManager {
     // Agregar diamantes
     addDiamonds(amount) {
         this.gameManager.addDiamonds(amount);
+    }
+    
+    // Agregar cristalcoin
+    addCristalcoin(amount) {
+        this.gameManager.addCristalcoin(amount);
     }
     
     // Gastar dinero
@@ -38,6 +48,16 @@ class EconomyManager {
     spendDiamonds(amount) {
         if (this.gameManager.playerData.diamonds >= amount) {
             this.gameManager.playerData.diamonds -= amount;
+            this.gameManager.savePlayerData();
+            return true;
+        }
+        return false;
+    }
+    
+    // Gastar cristalcoin
+    spendCristalcoin(amount) {
+        if (this.gameManager.playerData.cristalcoin >= amount) {
+            this.gameManager.playerData.cristalcoin -= amount;
             this.gameManager.savePlayerData();
             return true;
         }
